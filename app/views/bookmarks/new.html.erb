@@ -1,0 +1,9 @@
+<div class="container" style="max-width: 560px;">
+  <h1 class="h3 mb-4">Add a movie to <%= @list.name %></h1>
+  <%= simple_form_for [@list, @bookmark] do |f| %>
+    <%= f.association :movie, collection: Movie.order(:title), prompt: "Choose a movie" %>
+    <%= f.input :comment, placeholder: "Why is it in this list? (6 characters min)" %>
+    <%= f.submit "Add to list", class: "btn btn-primary" %>
+  <% end %>
+  <%= link_to "Back to #{@list.name}", list_path(@list), class: "btn btn-link mt-2 px-0" %>
+</div>

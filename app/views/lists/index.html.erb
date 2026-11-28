@@ -1,0 +1,16 @@
+<div class="container">
+  <h1 class="h3 mb-4">My lists</h1>
+  <div class="row g-3">
+    <% @lists.each do |list| %>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <%= link_to list_path(list), class: "list-card" do %>
+          <h2 class="h5 m-0"><%= list.name %></h2>
+          <span><%= pluralize(list.movies.count, "movie") %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <% if @lists.empty? %>
+    <p class="text-muted">No lists yet. <%= link_to "Create your first one", new_list_path %>.</p>
+  <% end %>
+</div>
