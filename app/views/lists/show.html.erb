@@ -1,6 +1,12 @@
+<div class="list-banner" <% if @list.photo.attached? %>style="background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('<%= cl_image_path @list.photo.key, width: 1600, height: 500, crop: :fill %>');"<% end %>>
+  <div class="container">
+    <h1><%= @list.name %></h1>
+    <p><%= pluralize(@list.movies.count, "movie") %></p>
+  </div>
+</div>
+
 <div class="container">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 m-0"><%= @list.name %></h1>
+  <div class="d-flex justify-content-end mb-4">
     <%= link_to new_list_bookmark_path(@list), class: "btn btn-primary" do %>
       <i class="fa-solid fa-plus me-1"></i>Add a movie
     <% end %>

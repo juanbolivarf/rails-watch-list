@@ -4,8 +4,15 @@
     <% @lists.each do |list| %>
       <div class="col-12 col-sm-6 col-lg-4">
         <%= link_to list_path(list), class: "list-card" do %>
-          <h2 class="h5 m-0"><%= list.name %></h2>
-          <span><%= pluralize(list.movies.count, "movie") %></span>
+          <% if list.photo.attached? %>
+            <%= cl_image_tag list.photo.key, width: 600, height: 300, crop: :fill, class: "list-card-cover" %>
+          <% else %>
+            <div class="list-card-cover list-card-cover-empty"><i class="fa-solid fa-film"></i></div>
+          <% end %>
+          <div class="list-card-body">
+            <h2 class="h5 m-0"><%= list.name %></h2>
+            <span><%= pluralize(list.movies.count, "movie") %></span>
+          </div>
         <% end %>
       </div>
     <% end %>
